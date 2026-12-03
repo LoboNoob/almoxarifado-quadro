@@ -1,6 +1,5 @@
--- Instant cross-device refresh and auto-access through Supabase anonymous Auth.
+-- Enable automatic guest entry, borrower name validation and live cross-device sync.
 -- Anonymous Auth users use the authenticated Postgres role and carry is_anonymous=true.
--- Every tool loan requires a borrower_name; anonymous access reads the board/loan state.
 
 drop policy if exists "loans read own or admin" on public.loans;
 create policy "loans read own or admin"
@@ -8,7 +7,13 @@ on public.loans
 for select
 to authenticated
 using (
-  (select (auth.jwt()->>'is_anonymous') = 'true')
+  (
+    (select (auth.jwt()->>'is_anonymous') = 'true')
+    and (
+      back_at is null
+      or back_at >= now() - interval '2 minutes'
+    )
+  )
   or person_id = (select auth.uid())
   or (select private.is_admin())
 );
@@ -73,6 +78,7 @@ begin
   ) then
     alter publication supabase_realtime add table public.tools;
   end if;
+
   if not exists (
     select 1 from pg_publication_tables
     where pubname = 'supabase_realtime'
