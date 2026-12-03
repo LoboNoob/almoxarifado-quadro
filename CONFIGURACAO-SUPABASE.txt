@@ -4,25 +4,34 @@ Projeto: Almoxarifado
 Project ref: gwcaezbctbuflfdbnvsa
 URL: https://gwcaezbctbuflfdbnvsa.supabase.co
 
-O arquivo supabase-config.js utiliza:
-- URL do projeto Supabase
-- Chave publishable (segura para uso no navegador quando RLS está corretamente configurado)
+ARQUIVO DO CLIENTE
+- supabase-config.js contém URL e chave publishable.
+- Nunca colocar service_role ou chave secret no HTML, JavaScript ou repositório.
 
-Autenticação:
-- Supabase Auth
-- Cadastro e login pelo próprio sistema
-- Perfis com papel admin ou employee
+AUTENTICACAO E ENTRADA
+- O quadro entra automaticamente usando Supabase Anonymous Sign-Ins.
+- Habilitar em Supabase Dashboard > Authentication > Sign In / Providers > Anonymous Sign-Ins.
+- O botão Admin permite entrar com a conta administrativa já cadastrada.
+- As sessões anônimas ficam vinculadas ao navegador/dispositivo. Limpar os dados do navegador ou trocar de dispositivo cria outra sessão.
+- O nome do funcionário é solicitado e validado em cada retirada.
 
-Tabelas utilizadas:
+TABELAS
 - public.profiles
 - public.tools
 - public.loans
 
-Segurança:
-- RLS deve permanecer habilitado nas tabelas.
-- As políticas do banco controlam o acesso aos registros.
-- Nunca colocar service_role ou chave secret no HTML, JavaScript ou repositório.
-- O conteúdo deste repositório é público; não adicionar senhas ou tokens privados.
+SINCRONIZACAO
+- public.tools e public.loans fazem parte da publicação supabase_realtime.
+- O front-end escuta eventos Postgres Changes e atualiza o quadro sem polling de 30 segundos.
+- Ao voltar para a aba ou reconectar a rede, o front-end consulta novamente o estado atual.
 
-Hospedagem:
-GitHub Pages publica os arquivos estáticos a partir da raiz da branch main.
+REGRAS E SEGURANCA
+- RLS permanece habilitado.
+- Ferramentas e movimentações em aberto podem ser lidas pelas sessões automáticas para atualizar o quadro.
+- Sessões automáticas podem registrar retirada com borrower_name obrigatório e devolver ferramentas em aberto.
+- O usuário automático não pode editar/excluir o cadastro completo das ferramentas nem consultar o histórico antigo completo.
+- Um registro recém-devolvido pode ficar visível por até dois minutos para que o evento de sincronização seja entregue; depois deixa de ficar visível à equipe.
+- As funções administrativas e o histórico completo exigem a conta de administrador.
+
+ATENCAO SOBRE O ACESSO
+O site GitHub Pages é público. Como as pessoas entram automaticamente, qualquer pessoa com o link pode consultar o inventário e as ferramentas atualmente em uso, inclusive os nomes dos responsáveis. Distribua o link somente para usuários autorizados pela empresa.
