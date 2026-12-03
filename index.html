@@ -162,26 +162,27 @@ function save(){localStorage.setItem('almox_ui_cfg',JSON.stringify(db.cfg));rend
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const dt=x=>x?new Date(x).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—',tool=i=>db.tools.find(x=>x.id===i),person=i=>db.people.find(x=>x.id===i),open=i=>db.loans.find(l=>l.toolId===i&&!l.back);
-function findTool(v){let q=String(v||'').trim().toLowerCase();return db.tools.find(t=>t.name.toLowerCase()===q||(t.code||'').toLowerCase()===q)}
-function findPerson(v){let q=String(v||'').trim().toLowerCase();return db.people.find(p=>p.name.toLowerCase()===q)}
+function normalizeLookup(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase()}
+function findTool(v){let q=normalizeLookup(v);if(!q)return undefined;return db.tools.find(t=>normalizeLookup(t.name)===q||normalizeLookup(t.code)===q)}
+function findPerson(v){let q=normalizeLookup(v);if(!q)return undefined;return db.people.find(p=>normalizeLookup(p.name)===q)}
 const ini=n=>(n||'?').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(),first=n=>(n||'').split(' ')[0],late=l=>!l.back&&(Date.now()-new Date(l.out))/36e5>(db.cfg.late||24);
 function ago(iso){let m=(Date.now()-new Date(iso))/6e4;return m<60?Math.max(0,Math.floor(m))+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'}
 function toast(s,undo){let e=g('toast');e.innerHTML=esc(s)+(undo?'<button onclick="undoDel()">Desfazer</button>':'');e.className='on';clearTimeout(window.tt);window.tt=setTimeout(()=>e.className='',undo?8000:3500)}
 function page(p){if(currentProfile?.role!=='admin'&&['hist','reg','data'].includes(p))p='board';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
-function handleToolClick(id){const t=tool(id);if(currentProfile?.role!=='admin'&&t?.isLoaned&&!open(id))return toast('Essa ferramenta já está com outro funcionário.');openD(id)}
+function handleToolClick(id){const t=tool(id);if(!t)return toast('Não foi possível localizar essa ferramenta. Atualize o quadro e tente novamente.');if(currentProfile?.role!=='admin'&&t.isLoaned&&!open(id))return toast('Essa ferramenta já está com outro funcionário.');openD(t.id,open(t.id)?'in':'out')}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
 document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{bf=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));renderBoard()});
 function theme(){db.cfg.theme=db.cfg.theme==='dark'?'light':'dark';document.documentElement.dataset.t=db.cfg.theme;save()}
 /* Gaveta lateral: retirada, devolução e dados da ferramenta */
 function openD(t,m){D={t,m:m||(t&&open(t)?'in':'out')};drawD();g('drawer').classList.add('on');g('scrim').classList.add('on')}
 function closeD(){g('drawer').classList.remove('on');g('scrim').classList.remove('on')}
-function drawD(){let t=D.t&&tool(D.t),l=t&&open(t.id),o=D.m==='out',admin=currentProfile?.role==='admin',h=`<div class="dh"><div><small class="k">${t?esc(t.code||'SEM CÓDIGO'):'REGISTRO'}</small><h3>${t?esc(t.name):'Nova movimentação'}</h3></div><button class="ico" onclick="closeD()">✕</button></div><div class="seg"><button class="${o?'on':''}" onclick="D.m='out';drawD()">↗ Retirada</button><button class="${o?'':'on'}" onclick="D.m='in';drawD()">↙ Devolução</button></div>`;
+function drawD(){let t=D.t&&tool(D.t),l=t&&open(t.id),o=D.m==='out',admin=currentProfile?.role==='admin',h=`<div class="dh"><div><small class="k">${t?'FERRAMENTA SELECIONADA'+(t.code?' · '+esc(t.code):''):'NOVA MOVIMENTAÇÃO'}</small><h3>${t?esc(t.name):'Nova movimentação'}</h3></div><button class="ico" onclick="closeD()">✕</button></div><div class="seg"><button class="${o?'on':''}" onclick="D.m='out';drawD()">↗ Retirada</button><button class="${o?'':'on'}" onclick="D.m='in';drawD()">↙ Devolução</button></div>`;
 if(o){
  if(t&&(t.isLoaned&&!l)){h+='<p class="warn">Esta ferramenta já está em uso por outro funcionário.</p>';}
  else if(t&&t.status!=='Disponível'){h+='<p class="warn">Ferramenta em manutenção. Não pode ser retirada.</p>';}
  else {
-  if(!t)h+='<label>Ferramenta *</label><input id="fT" list="dlT" placeholder="Digite nome ou código">';
-  if(admin)h+='<label>Técnico / responsável *</label><input id="fP" list="dlP" placeholder="Digite ou escolha o nome"><label>OS / local de uso</label><input id="fO" placeholder="Ex.: OS 123 · Linha 2">';
+  if(!t)h+='<label>Ferramenta *</label><input id="fT" list="dlT" placeholder="Digite o nome da ferramenta"><small>Se ainda não estiver cadastrada, será criada automaticamente ao confirmar.</small>';
+  if(admin)h+='<label>Técnico / responsável *</label><input id="fP" list="dlP" placeholder="Nome do técnico (pode não ter conta)"><label>OS / local de uso</label><input id="fO" placeholder="Ex.: OS 123 · Linha 2">';
   else h+=`<p class="info">Retirada registrada em nome de <b>${esc(currentProfile?.full_name||'')}</b>.</p><label>Local de uso (opcional)</label><input id="fO" placeholder="Ex.: Linha 2">`;
   h+='<label>Observação</label><input id="fN" placeholder="Acessórios, condição…"><button class="btn y full" onclick="doOut()">✓ Confirmar retirada</button>';
  }
@@ -192,10 +193,52 @@ if(o){
 if(admin&&t){h+=`<div class="sec"><h4>Administração da ferramenta</h4><label>Nome</label><input id="editName" value="${esc(t.name)}"><label>Código</label><input id="editCode" value="${esc(t.code||'')}"><label>Marca / modelo</label><input id="editModel" value="${esc(t.model||'')}"><div class="row"><button class="btn y" onclick="saveTool()">Salvar alterações</button><button class="btn" onclick="toggleM()">${t.status==='Manutenção'?'Liberar ferramenta':'Enviar para manutenção'}</button><button class="btn bad" onclick="delTool()">Excluir</button></div></div>`}
 g('db').innerHTML=h}
 async function doOut(){
- const admin=currentProfile?.role==='admin',t=D.t?tool(D.t):findTool(g('fT')?.value||''),p=admin?findPerson(g('fP')?.value||''):currentProfile;
- if(!t||!p)return toast('Selecione uma ferramenta válida.');if(t.isLoaned||open(t.id))return toast('Ferramenta já está em uso.');if(t.status!=='Disponível')return toast('Ferramenta em manutenção.');
- const {error}=await supabaseClient.from('loans').insert({tool_id:t.id,person_id:p.id,borrower_name:p.full_name||p.name,borrower_team:p.team||null,place:g('fO')?.value.trim()||null,note:g('fN')?.value.trim()||null});
- if(error)return toast('Não foi possível registrar: '+error.message);await loadCloudData();closeD();render();toast('Retirada registrada: '+t.name);
+ const admin=currentProfile?.role==='admin';
+ const typedTool=String(g('fT')?.value||'').trim();
+ let t=D.t?tool(D.t):findTool(typedTool);
+
+ // Se a ferramenta foi digitada e ainda não existe, cria um registro simples.
+ // A policy do Supabase permite esse cadastro mínimo para usuarios autenticados.
+ if(!t&&!D.t){
+  if(!typedTool)return toast('Selecione uma ferramenta do quadro ou digite o nome.');
+  const {data:created,error:createError}=await supabaseClient.from('tools')
+   .insert({name:typedTool,code:null,model:null,status:'Disponível',is_loaned:false})
+   .select('*').single();
+  if(createError){
+   // Pode ter sido criada em outra sessão enquanto esta tela estava aberta.
+   try{await loadCloudData();}catch(e){console.error(e)}
+   t=findTool(typedTool);
+   if(!t)return toast('Não foi possível cadastrar a ferramenta automaticamente: '+createError.message);
+  }else{
+   t={id:created.id,name:created.name,code:created.code||'',model:created.model||'',status:created.status,isLoaned:!!created.is_loaned};
+   db.tools.push(t);
+  }
+ }
+ if(!t)return toast('Ferramenta não localizada. Selecione uma ferramenta do quadro ou digite o nome novamente.');
+
+ const typedBorrower=admin?String(g('fP')?.value||'').trim():'';
+ if(admin&&!typedBorrower)return toast('Informe o nome do técnico ou responsável.');
+ if(!admin&&!currentProfile?.id)return toast('Não foi possível identificar o usuário conectado. Entre novamente.');
+ const matchedPerson=admin?findPerson(typedBorrower):currentProfile;
+ const borrowerName=admin?(matchedPerson?.name||typedBorrower):currentProfile.full_name;
+ const borrowerTeam=admin?(matchedPerson?.team||null):(currentProfile.team||null);
+
+ if(t.isLoaned||open(t.id))return toast('Ferramenta já está em uso.');
+ if(t.status!=='Disponível')return toast('Ferramenta em manutenção.');
+
+ const payload={
+  tool_id:t.id,
+  // O administrador registra o nome do responsável, mesmo que ele ainda não tenha conta.
+  // Funcionários registram a retirada vinculada à própria conta.
+  person_id:admin?null:currentProfile.id,
+  borrower_name:borrowerName,
+  borrower_team:borrowerTeam,
+  place:g('fO')?.value.trim()||null,
+  note:g('fN')?.value.trim()||null
+ };
+ const {error}=await supabaseClient.from('loans').insert(payload);
+ if(error)return toast('Não foi possível registrar a retirada: '+error.message);
+ await loadCloudData();closeD();render();toast('Retirada registrada: '+t.name);
 }
 async function doIn(){let l=D.t?open(D.t):db.loans.find(x=>x.id===g('fL')?.value);if(!l||l.back)return toast('Selecione uma retirada em aberto.');
  const {error}=await supabaseClient.from('loans').update({back_at:new Date().toISOString(),receiver:g('fR')?.value.trim()||null,backnote:g('fN')?.value.trim()||null}).eq('id',l.id);
