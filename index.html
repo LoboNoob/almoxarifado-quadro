@@ -31,6 +31,18 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th{font:12px "Bahns
 .dh{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}.dh h3{margin:2px 0 0;font-size:24px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);padding:4px;border-radius:9px;margin-bottom:6px}.seg button{border:0;background:none;color:var(--mut);padding:10px;border-radius:6px;cursor:pointer;font:700 14px "Bahnschrift Condensed","Arial Narrow",sans-serif;text-transform:uppercase}.seg button.on{background:var(--y);color:#14171a}
 .warn,.info{padding:10px;border-radius:8px;font-size:12px;margin:12px 0 0}.warn{background:#ff5d5d20;color:var(--bd)}.info{background:var(--p2)}.sec{margin-top:22px;padding-top:6px;border-top:1px dashed var(--ln)}.sec h4{margin:10px 0 0;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.full{width:100%;margin-top:16px}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--y);color:#14171a;padding:12px 18px;border-radius:9px;font-weight:700;display:none;z-index:20}#toast.on{display:block}#toast button{margin-left:12px;background:#14171a;color:var(--y);border:0;border-radius:5px;padding:4px 10px;cursor:pointer;font-weight:700}
+.tool-select-panel{display:grid;gap:5px;margin-bottom:4px}
+.tool-select-panel>label{margin-top:14px}
+.tool-native-select{appearance:auto;-webkit-appearance:menulist;min-height:48px;padding:12px 42px 12px 14px;background-color:var(--bg);border:1px solid var(--ln);border-radius:10px;color:var(--ink);font:inherit;width:100%;touch-action:manipulation}
+.new-tool-box{display:grid;gap:3px;margin-top:2px;padding:12px;background:var(--p2);border:1px solid var(--ln);border-radius:10px}
+.new-tool-box label{margin-top:0}
+.new-tool-box small{font-size:12px;line-height:1.4}
+@media(max-width:760px){
+ .tool-select-panel{width:100%;min-width:0}
+ .tool-native-select{font-size:16px;min-height:50px}
+ .new-tool-box input{font-size:16px;min-height:48px}
+}
+
 @media(max-width:900px){.fil,.cols{grid-template-columns:1fr 1fr}.fil .w{grid-column:1/-1}main{padding:14px 12px}}
 /* Layout responsivo para tablets e celulares */
 @media(max-width:760px){
@@ -175,13 +187,36 @@ document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{bf=b.datase
 function theme(){db.cfg.theme=db.cfg.theme==='dark'?'light':'dark';document.documentElement.dataset.t=db.cfg.theme;save()}
 /* Gaveta lateral: retirada, devolução e dados da ferramenta */
 function openD(t,m){D={t,m:m||(t&&open(t)?'in':'out')};drawD();g('drawer').classList.add('on');g('scrim').classList.add('on')}
+function onToolSelectChange(value){
+ const box=g('newToolBox');
+ if(box)box.style.display=value==='__new__'?'':'none';
+ if(value==='__new__')setTimeout(()=>g('fT')?.focus(),80);
+}
 function closeD(){g('drawer').classList.remove('on');g('scrim').classList.remove('on')}
 function drawD(){let t=D.t&&tool(D.t),l=t&&open(t.id),o=D.m==='out',admin=currentProfile?.role==='admin',h=`<div class="dh"><div><small class="k">${t?'FERRAMENTA SELECIONADA'+(t.code?' · '+esc(t.code):''):'NOVA MOVIMENTAÇÃO'}</small><h3>${t?esc(t.name):'Nova movimentação'}</h3></div><button class="ico" onclick="closeD()">✕</button></div><div class="seg"><button class="${o?'on':''}" onclick="D.m='out';drawD()">↗ Retirada</button><button class="${o?'':'on'}" onclick="D.m='in';drawD()">↙ Devolução</button></div>`;
 if(o){
  if(t&&(t.isLoaned&&!l)){h+='<p class="warn">Esta ferramenta já está em uso por outro funcionário.</p>';}
  else if(t&&t.status!=='Disponível'){h+='<p class="warn">Ferramenta em manutenção. Não pode ser retirada.</p>';}
  else {
-  if(!t)h+='<label>Ferramenta *</label><input id="fT" list="dlT" placeholder="Digite o nome da ferramenta"><small>Se ainda não estiver cadastrada, será criada automaticamente ao confirmar.</small>';
+  if(!t){
+   const options=db.tools.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>{
+    const unavailable=x.isLoaned?' · EM CAMPO':x.status==='Manutenção'?' · MANUTENÇÃO':'';
+    const disabled=x.isLoaned||x.status!=='Disponível'?'disabled':'';
+    return `<option value="${esc(x.id)}" ${disabled}>${esc(x.name)}${x.code?' · '+esc(x.code):''}${unavailable}</option>`;
+   }).join('');
+   h+=`<div class="tool-select-panel">
+    <label for="fTSelect">Selecionar ferramenta cadastrada</label>
+    <select id="fTSelect" class="tool-native-select" onchange="onToolSelectChange(this.value)">
+     <option value="">Escolha uma ferramenta disponível...</option>${options}
+     <option value="__new__">＋ Cadastrar uma ferramenta que não está na lista</option>
+    </select>
+    <div id="newToolBox" class="new-tool-box" style="display:none">
+     <label for="fT">Nome da nova ferramenta *</label>
+     <input id="fT" type="text" autocomplete="off" autocapitalize="words" placeholder="Digite o nome da ferramenta">
+     <small>Ela será cadastrada automaticamente quando confirmar a retirada.</small>
+    </div>
+   </div>`;
+  }
   if(admin)h+='<label>Técnico / responsável *</label><input id="fP" list="dlP" placeholder="Nome do técnico (pode não ter conta)"><label>OS / local de uso</label><input id="fO" placeholder="Ex.: OS 123 · Linha 2">';
   else h+=`<p class="info">Retirada registrada em nome de <b>${esc(currentProfile?.full_name||'')}</b>.</p><label>Local de uso (opcional)</label><input id="fO" placeholder="Ex.: Linha 2">`;
   h+='<label>Observação</label><input id="fN" placeholder="Acessórios, condição…"><button class="btn y full" onclick="doOut()">✓ Confirmar retirada</button>';
@@ -195,12 +230,14 @@ g('db').innerHTML=h}
 async function doOut(){
  const admin=currentProfile?.role==='admin';
  const typedTool=String(g('fT')?.value||'').trim();
- let t=D.t?tool(D.t):findTool(typedTool);
+ const selectedToolId=String(g('fTSelect')?.value||'').trim();
+ let t=D.t?tool(D.t):(selectedToolId&&selectedToolId!=='__new__'?tool(selectedToolId):findTool(typedTool));
 
- // Se a ferramenta foi digitada e ainda não existe, cria um registro simples.
- // A policy do Supabase permite esse cadastro mínimo para usuarios autenticados.
+ // Se escolher uma ferramenta na lista, usa o registro existente.
+ // Se escolher a opção de cadastro e digitar um nome novo, cria esse registro.
  if(!t&&!D.t){
-  if(!typedTool)return toast('Selecione uma ferramenta do quadro ou digite o nome.');
+  if(selectedToolId&&selectedToolId!=='__new__')return toast('Essa ferramenta não está mais disponível. Atualize o quadro e tente novamente.');
+  if(!typedTool)return toast('Escolha uma ferramenta da lista ou selecione a opção de cadastrar uma nova.');
   const {data:created,error:createError}=await supabaseClient.from('tools')
    .insert({name:typedTool,code:null,model:null,status:'Disponível',is_loaned:false})
    .select('*').single();
