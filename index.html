@@ -1,0 +1,268 @@
+<!doctype html><html lang="pt-BR" data-t="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Almoxarifado | Quadro de ferramentas</title>
+<style>
+:root{--bg:#f4f5f7;--pn:#ffffff;--p2:#f8f9fb;--ink:#202b3c;--mut:#697586;--ln:#e2e6ec;--y:#f4b400;--ok:#159766;--lo:#c77a08;--bd:#d94b4b;--hole:#e7ebf0}
+[data-t=light]{--bg:#f4f5f7;--pn:#ffffff;--p2:#f8f9fb;--ink:#202b3c;--mut:#697586;--ln:#e2e6ec;--y:#f4b400;--ok:#159766;--lo:#c77a08;--bd:#d94b4b;--hole:#e7ebf0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif;line-height:1.45}
+h3,h4,.cond,nav button,.btn,small.k{font-family:"Bahnschrift Condensed","Bahnschrift","Arial Narrow",sans-serif}
+.top{display:flex;align-items:center;gap:18px;padding:13px 26px;background:var(--pn);border-bottom:1px solid var(--ln);box-shadow:0 2px 12px #1d29390a;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;background:#fff2c7;color:#765400;display:grid;place-items:center;border-radius:12px;font-size:22px;transform:none}.brand strong{letter-spacing:2px;font-size:15px;display:block}.brand small{color:var(--mut);font-size:11px}
+nav{display:flex;gap:4px;flex:1;overflow:auto}nav button{background:none;border:0;color:var(--mut);font-size:15px;letter-spacing:.8px;text-transform:uppercase;padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}nav button:hover{color:var(--ink)}nav button.on{color:var(--ink);border-color:var(--y)}nav em{font-style:normal;background:var(--lo);color:#14171a;border-radius:9px;padding:1px 7px;font-size:11px;margin-left:4px}
+.act{display:flex;gap:8px}.ico{width:38px;height:38px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);cursor:pointer;font-size:16px}
+main{max-width:1500px;margin:0 auto;padding:26px 26px}.page{display:none}.page.on{display:block}
+.btn{border:0;border-radius:7px;padding:10px 15px;font-size:14px;letter-spacing:.6px;text-transform:uppercase;font-weight:700;cursor:pointer;background:var(--p2);color:var(--ink);border:1px solid var(--ln)}.btn.y{background:var(--y);color:#14171a;border-color:var(--y)}.btn.ok{background:var(--ok);color:#10201a;border-color:var(--ok)}.btn.bad{background:transparent;color:var(--bd);border-color:var(--bd)}.btn.sm{padding:5px 10px;font-size:12px}.btn:hover{filter:brightness(1.12)}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--y)}label{display:block;margin:12px 0 5px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.gauge{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:18px 22px;margin-bottom:18px;box-shadow:0 4px 18px #1d293908}.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--p2);gap:3px}.bar i{display:block;transition:.5s}#bOk{background:var(--ok)}#bLoan{background:var(--lo)}#bMaint{background:var(--bd)}
+.legend{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px;color:var(--mut);align-items:center}.legend b{font:700 26px "Bahnschrift Condensed","Arial Narrow",sans-serif;color:var(--ink);margin-right:5px}.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.d.ok{background:var(--ok)}.d.lo{background:var(--lo)}.d.bd{background:var(--bd)}.legend .lt b{color:var(--bd)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:center}.tools input{flex:1;min-width:220px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--ln);background:var(--pn);color:var(--mut);padding:10px 15px;border-radius:999px;cursor:pointer;font:inherit;transition:.15s}.chips button.on{background:var(--y);color:#14171a;border-color:var(--y);font-weight:700}
+.peg{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;padding:4px 0 18px;border:0;background:transparent}
+.ok{--c:var(--ok)}.loan{--c:var(--lo)}.maint{--c:var(--bd)}
+.tile{position:relative;text-align:left;padding:18px 17px 16px;border-radius:15px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:7px;font:inherit;box-shadow:0 3px 12px #1d29390a;transition:transform .16s,box-shadow .16s,border-color .16s}.tile:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 8px 20px #1d293914}
+.hole{position:absolute;top:17px;right:17px;left:auto;margin:0;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 13%,white)}
+.tile small{font:12px "Segoe UI",system-ui,sans-serif;letter-spacing:.2px;color:var(--mut)}.tile b{font-size:16px;line-height:1.25;font-weight:650}.tile span{margin-top:auto;color:var(--c);font-weight:700;font-size:12px;text-transform:none;letter-spacing:.1px}
+.tile.loan{background:var(--pn);border-style:solid;box-shadow:0 3px 12px #1d29390a}.tile.maint{background:var(--pn);border-color:#f0d6d6}.tile.late{border:1px solid var(--bd);box-shadow:0 0 0 3px #d94b4b12}@keyframes pl{50%{box-shadow:0 0 0 5px #ff5d5d30}}
+.empty{text-align:center;color:var(--mut);padding:34px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}.pc,.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px}.pt{display:flex;gap:11px;align-items:center;margin-bottom:8px}.av{width:40px;height:40px;border-radius:50%;background:var(--y);color:#14171a;display:grid;place-items:center;font-weight:800}small{color:var(--mut);display:block;font-size:11px;margin-top:2px}
+.li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed var(--ln)}.li>div{flex:1;min-width:0}.li em{font:700 15px "Bahnschrift Condensed","Arial Narrow",sans-serif;font-style:normal;color:var(--lo)}.li.late em{color:var(--bd)}
+.fil{display:grid;grid-template-columns:2fr repeat(4,1fr) auto;gap:10px;align-items:end;margin-bottom:12px}.fil label{margin-top:0}.lp{border-left:4px solid var(--y);background:var(--p2);padding:11px 14px;border-radius:8px;margin-bottom:12px}.wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th{font:12px "Bahnschrift Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--mut);text-align:left;padding:9px 8px;border-bottom:2px solid var(--ln)}td{padding:9px 8px;border-bottom:1px solid var(--ln);font-size:13px}tr:hover td{background:var(--p2)}
+.bdg{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;color:#14171a;background:var(--c)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);cursor:pointer}.rw:hover{color:var(--y)}
+#scrim{position:fixed;inset:0;background:#000a;display:none;z-index:8}#scrim.on{display:block}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--pn);border-left:3px solid var(--y);z-index:9;transform:translateX(105%);transition:.25s;overflow:auto;padding:20px}#drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}.dh h3{margin:2px 0 0;font-size:24px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);padding:4px;border-radius:9px;margin-bottom:6px}.seg button{border:0;background:none;color:var(--mut);padding:10px;border-radius:6px;cursor:pointer;font:700 14px "Bahnschrift Condensed","Arial Narrow",sans-serif;text-transform:uppercase}.seg button.on{background:var(--y);color:#14171a}
+.warn,.info{padding:10px;border-radius:8px;font-size:12px;margin:12px 0 0}.warn{background:#ff5d5d20;color:var(--bd)}.info{background:var(--p2)}.sec{margin-top:22px;padding-top:6px;border-top:1px dashed var(--ln)}.sec h4{margin:10px 0 0;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.full{width:100%;margin-top:16px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--y);color:#14171a;padding:12px 18px;border-radius:9px;font-weight:700;display:none;z-index:20}#toast.on{display:block}#toast button{margin-left:12px;background:#14171a;color:var(--y);border:0;border-radius:5px;padding:4px 10px;cursor:pointer;font-weight:700}
+@media(max-width:900px){.fil,.cols{grid-template-columns:1fr 1fr}.fil .w{grid-column:1/-1}main{padding:14px 12px}}
+/* Layout responsivo para tablets e celulares */
+@media(max-width:760px){
+ .top{position:sticky;top:0;padding:10px 12px;gap:9px;align-items:center}
+ .brand{flex:1 1 auto;min-width:0}.brand .logo{width:38px;height:38px}.brand strong{font-size:13px;letter-spacing:1.4px}.brand small{font-size:10px}
+ nav{order:3;flex:0 0 100%;width:100%;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:1px}
+ nav::-webkit-scrollbar{display:none}nav button{font-size:12px;letter-spacing:.35px;padding:10px 11px;min-height:42px}
+ .act{order:2;flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .act #signedUser{display:none}.act .btn{min-width:0;white-space:nowrap;padding:10px 5px;font-size:11px;letter-spacing:.1px;min-height:40px}.act .ico{width:100%;min-height:40px}
+ main{padding:14px 10px}.page>div:first-child h1{font-size:23px!important}
+ .gauge{padding:14px 12px;border-radius:13px}.legend{gap:10px 14px;justify-content:space-between}.legend b{font-size:22px}
+ .tools{align-items:stretch;gap:9px}.tools input{flex:1 1 100%;min-width:0}.chips{width:100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}.chips button{flex:0 0 auto;padding:9px 12px;font-size:13px}
+ .peg{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{padding:14px 12px;min-height:122px;border-radius:12px}.tile b{font-size:14px}.tile small{font-size:11px}.tile span{font-size:11px}
+ .people,.cols,.fil,.two{grid-template-columns:1fr}.fil .w{grid-column:auto}
+ .card{padding:13px;border-radius:12px}.dh{flex-wrap:wrap;align-items:flex-start}.dh h3{font-size:20px}
+ .li{flex-wrap:wrap;gap:7px}.li>div{flex:1 1 calc(100% - 54px);min-width:0}.li em{font-size:13px}.li .btn{margin-left:auto}
+ .wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:720px}
+ #drawer{top:auto;right:0;bottom:0;left:0;width:100%;height:min(92dvh,760px);padding:16px;border:0;border-top:4px solid var(--y);border-radius:18px 18px 0 0;transform:translateY(105%);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #drawer.on{transform:translateY(0)}#toast{width:calc(100% - 24px);text-align:center;bottom:max(12px,env(safe-area-inset-bottom))}
+ input,select,textarea{font-size:16px;min-height:44px}.btn{min-height:40px}
+}
+@media(max-width:380px){.peg{grid-template-columns:1fr}.act{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{justify-content:flex-start}.legend span{min-width:42%}}
+@media(hover:none){.tile:hover{transform:none;box-shadow:0 3px 12px #1d29390a}}
+</style></head><body>
+<section id="authGate" style="position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px">
+ <div class="card" style="width:min(440px,100%);padding:28px;box-shadow:0 18px 55px #17203318">
+  <div style="text-align:center;margin-bottom:22px"><div class="logo" style="margin:auto auto 12px">⚒</div><h2 style="margin:0">ALMOXARIFADO</h2><small>Controle de ferramentas</small></div>
+  <div class="seg"><button id="tabLogin" class="on" type="button" onclick="authMode('login')">Entrar</button><button id="tabSignup" type="button" onclick="authMode('signup')">Criar conta</button></div>
+  <label>Nome completo <span id="nameRequired" style="display:none">*</span></label><input id="authName" autocomplete="name" placeholder="Seu nome completo" style="display:none">
+  <label>E-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="seuemail@empresa.com">
+  <label>Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
+  <button class="btn y full" id="authSubmit" onclick="submitAuth()">Entrar</button>
+  <p id="authMsg" class="info" style="display:none"></p>
+  <small style="text-align:center;margin-top:14px">Seu cadastro ficará vinculado à sua conta e poderá ser usado em outros dispositivos.</small>
+ </div>
+</section>
+<header class="top"><div class="brand"><b class="logo">⚒</b><div><strong class="cond">ALMOXARIFADO</strong><small>Quadro de ferramentas</small></div></div>
+<nav id="nav"><button class="on" data-p="board">Quadro</button><button data-p="field">Em campo<em id="nField">0</em></button><button data-p="hist">Histórico</button><button data-p="reg">Cadastros</button><button data-p="data">Dados</button></nav>
+<div class="act"><span id="signedUser" style="align-self:center;color:var(--mut);font-size:12px"></span><button class="btn y" onclick="openD(null,'out')">↗ Retirar</button><button class="btn ok" onclick="openD(null,'in')">↙ Devolver</button><button class="btn sm" onclick="logout()">Sair</button><button class="ico" onclick="theme()" title="Tema claro/escuro">◐</button></div></header>
+<main>
+<section class="page on" id="board">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:2px 0 18px"><div><h1 style="font-size:27px;line-height:1.2;margin:0 0 5px;font-weight:750;letter-spacing:-.6px">Quadro de ferramentas</h1><p style="margin:0;color:var(--mut);font-size:14px">Acompanhe onde estão suas ferramentas e faça movimentações com facilidade.</p></div><div style="color:var(--mut);font-size:13px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 14px">Visão geral do almoxarifado</div></div>
+<div class="gauge"><div class="bar"><i id="bOk"></i><i id="bLoan"></i><i id="bMaint"></i></div>
+<div class="legend"><span><i class="d ok"></i><b id="nOk">0</b>no quadro</span><span><i class="d lo"></i><b id="nLoan">0</b>em campo</span><span><i class="d bd"></i><b id="nMaint">0</b>manutenção</span><span class="lt"><b id="nLate">0</b>atrasadas</span></div></div>
+<div class="tools"><input id="q" placeholder="Buscar ferramenta, código ou técnico…  (tecle /)" oninput="renderBoard()"><div class="chips" id="chips"><button class="on" data-f="all">Todas</button><button data-f="ok">No quadro</button><button data-f="loan">Em campo</button><button data-f="maint">Manutenção</button><button data-f="late">Atrasadas</button></div></div>
+<div class="peg" id="peg"></div><div class="empty" id="pegE"></div></section>
+<section class="page" id="field"><h2 id="fieldTitle">Ferramentas em campo</h2><div class="people" id="fieldList"></div></section>
+<section class="page" id="hist"><div class="card"><div class="dh"><div><h3>Histórico de movimentações</h3><small>Filtre por período, ferramenta, técnico ou situação.</small></div><button class="btn" onclick="csv()">⬇ Exportar CSV</button></div>
+<div class="fil"><div class="w"><label>Pesquisar ferramenta / técnico / OS</label><input id="hs" oninput="renderHist()" placeholder="Ex.: Furadeira, João, OS 123"></div><div><label>De</label><input type="date" id="hf" onchange="renderHist()"></div><div><label>Até</label><input type="date" id="ht" onchange="renderHist()"></div><div><label>Situação</label><select id="hst" onchange="renderHist()"><option value="all">Todas</option><option value="open">Em aberto</option><option value="closed">Devolvidas</option></select></div><div></div><button class="btn" onclick="clearH()">Limpar</button></div>
+<div id="lp" class="lp" style="display:none"></div><small id="hc" style="margin:0 0 8px"></small>
+<div class="wrap"><table><thead><tr><th>Retirada</th><th>Ferramenta</th><th>Técnico</th><th>OS / Local</th><th>Devolução</th><th>Recebido por</th><th>Status</th><th></th></tr></thead><tbody id="hrows"></tbody></table></div><div class="empty" id="hE" style="display:none">Nenhum registro com esses filtros.</div></div></section>
+<section class="page" id="reg"><div class="cols">
+<div class="card"><h3>Ferramentas <small id="tc" style="display:inline"></small></h3><div class="two"><div><label>Nome *</label><input id="tn" placeholder="Ex.: Furadeira Bosch"></div><div><label>Código</label><input id="tcd" placeholder="FER-001"></div></div><label>Marca / modelo</label><input id="tm"><button class="btn y full" onclick="addTool()">＋ Salvar ferramenta</button>
+<label>Buscar no inventário</label><input id="ts" oninput="renderReg()" placeholder="Nome, código ou modelo"><div id="tl"></div></div>
+<div class="card"><h3>Funcionários cadastrados <small id="pc" style="display:inline"></small></h3><small>As contas são criadas pelos próprios funcionários na tela de cadastro.</small><label>Buscar funcionário</label><input id="ps" oninput="renderReg()" placeholder="Nome ou setor"><div id="pl"></div></div></div></section>
+<section class="page" id="data"><div class="cols"><div class="card"><h3>Backup</h3><small>Baixa ferramentas, técnicos e histórico em um arquivo JSON.</small><button class="btn y full" onclick="backup()">⬇ Baixar backup</button>
+<small>O backup contém os dados sincronizados do banco. A restauração de cópias antigas deve ser feita com conferência para não duplicar movimentações.</small></div>
+<div class="card"><h3>Ajustes</h3><label>Alerta de atraso após (horas)</label><input type="number" min="1" id="lh" onchange="db.cfg.late=+this.value||24;save()"><small>Ferramentas em campo há mais tempo que isso ficam piscando em vermelho.</small></div>
+<div class="card"><h3>Importar ferramentas do Excel</h3><small>Cole linhas com: código ; nome ; modelo (copiar do Excel também funciona). Duplicadas são ignoradas.</small><textarea id="it" rows="6" placeholder="FER-001	Furadeira Bosch	GSB 13"></textarea><button class="btn full" onclick="imp()">Importar lista</button></div>
+<div class="card"><h3>Importar backup do programa antigo</h3><small>Selecione o arquivo JSON gerado pela aba Dados → Baixar backup no programa antigo. Ferramentas e histórico serão importados; nomes antigos ficam preservados como identificação histórica.</small><label>Arquivo de backup (.json)</label><input id="legacyBackupFile" type="file" accept=".json,application/json"><button class="btn y full" onclick="importLegacyBackup()">Importar dados antigos</button></div>
+<div class="card"><h3>Sobre os dados</h3><small style="line-height:1.8">Dados centralizados no Supabase e sincronizados entre os dispositivos conectados. Faça backups periódicos.</small></div></div></section>
+</main>
+<datalist id="dlT"></datalist><datalist id="dlP"></datalist><div id="scrim" onclick="closeD()"></div><aside id="drawer"><div id="db"></div></aside><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+let supabaseClient=null,authView='login',authUser=null,currentProfile=null,cloudReady=false;
+function authMode(m){authView=m;g('tabLogin').classList.toggle('on',m==='login');g('tabSignup').classList.toggle('on',m==='signup');g('authName').style.display=m==='signup'?'':'none';g('nameRequired').style.display=m==='signup'?'':'none';g('authSubmit').textContent=m==='signup'?'Criar minha conta':'Entrar';g('authMsg').style.display='none'}
+function authMessage(t){g('authMsg').textContent=t;g('authMsg').style.display='block'}
+async function submitAuth(){
+ if(!supabaseClient){authMessage('A conexão com o Supabase não foi configurada.');return}
+ const email=g('authEmail').value.trim(),password=g('authPassword').value,name=g('authName').value.trim();
+ if(!email||!password||(authView==='signup'&&!name)){authMessage('Preencha todos os campos.');return}
+ if(password.length<6){authMessage('A senha precisa ter pelo menos 6 caracteres.');return}
+ g('authSubmit').disabled=true;
+ try{
+  if(authView==='signup'){
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});
+   if(error)throw error;
+   if(data.session){authUser=data.user;await activateSession(data.user)}else authMessage('Cadastro criado. Se a confirmação de e-mail estiver habilitada no Supabase, será necessário confirmar antes do primeiro acesso.');
+  }else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;authUser=data.user;await activateSession(data.user)}
+ }catch(e){authMessage(e.message||'Não foi possível autenticar.')}finally{g('authSubmit').disabled=false}
+}
+async function activateSession(user){
+ authUser=user;g('authMsg').style.display='none';g('authGate').style.display='grid';authMessage('Carregando ferramentas e movimentações...');
+ try{
+  const {data:profile,error}=await supabaseClient.from('profiles').select('*').eq('id',user.id).single();
+  if(error)throw error;if(!profile)throw new Error('Cadastro de perfil não encontrado. Entre em contato com o administrador.');
+  currentProfile=profile;await loadCloudData();cloudReady=true;g('authGate').style.display='none';
+  g('signedUser').textContent=(profile.full_name||user.email)+(profile.role==='admin'?' · ADMIN':'');
+  applyRoleUI();render();
+ }catch(e){cloudReady=false;authMessage('Não foi possível carregar os dados: '+(e.message||e));}
+}
+async function loadCloudData(){
+ const [tr,lr,pr]=await Promise.all([
+  supabaseClient.from('tools').select('*').order('name'),
+  supabaseClient.from('loans').select('*').order('out_at',{ascending:false}),
+  currentProfile.role==='admin'?supabaseClient.from('profiles').select('*').order('full_name'):Promise.resolve({data:[currentProfile],error:null})
+ ]);
+ if(tr.error)throw tr.error;if(lr.error)throw lr.error;if(pr.error)throw pr.error;
+ const people=(pr.data||[]).map(x=>({id:x.id,name:x.full_name,team:x.team||''}));
+ const legacyPeople=new Map();(lr.data||[]).forEach(l=>{if(!l.person_id&&l.borrower_name){const pid='legacy:'+l.borrower_name;if(!legacyPeople.has(pid))legacyPeople.set(pid,{id:pid,name:l.borrower_name,team:l.borrower_team||'Registro importado'});}});
+ db={tools:(tr.data||[]).map(t=>({id:t.id,name:t.name,code:t.code||'',model:t.model||'',status:t.status,isLoaned:!!t.is_loaned})),
+ people:[...people,...legacyPeople.values()],
+ loans:(lr.data||[]).map(l=>({id:l.id,toolId:l.tool_id,personId:l.person_id||(l.borrower_name?'legacy:'+l.borrower_name:null),borrowerName:l.borrower_name||'',borrowerTeam:l.borrower_team||'',out:l.out_at,place:l.place||'',note:l.note||'',back:l.back_at,receiver:l.receiver||'',backnote:l.backnote||''})),
+ cfg:Object.assign({late:24,theme:'light'},JSON.parse(localStorage.getItem('almox_ui_cfg')||'{}'))};
+}
+function applyRoleUI(){
+ const admin=currentProfile?.role==='admin';
+ document.querySelectorAll('#nav button').forEach(b=>{if(!admin&&['hist','reg','data'].includes(b.dataset.p))b.style.display='none';else b.style.display=''});
+ const fieldNav=document.querySelector('#nav button[data-p="field"]');if(fieldNav)fieldNav.innerHTML=(admin?'Em campo':'Minhas retiradas')+'<em id="nField">0</em>';
+ document.querySelectorAll('.act .btn.y,.act .btn.ok').forEach(b=>b.style.display='');
+ const boardTitle=document.querySelector('#board h1');if(boardTitle)boardTitle.textContent=admin?'Quadro de ferramentas':'Ferramentas disponíveis';
+ const boardSub=document.querySelector('#board p');if(boardSub)boardSub.textContent=admin?'Acompanhe onde estão suas ferramentas e faça movimentações com facilidade.':'Selecione uma ferramenta disponível para registrar sua retirada.';
+}
+async function logout(){if(supabaseClient)await supabaseClient.auth.signOut();authUser=null;currentProfile=null;cloudReady=false;db={tools:[],people:[],loans:[],cfg:{late:24,theme:'light'}};g('authGate').style.display='grid';g('signedUser').textContent='';g('authMsg').style.display='none';document.querySelectorAll('#nav button').forEach(b=>b.style.display='');}
+async function initAuth(){
+ const cfg=window.ALMOX_SUPABASE||{};
+ if(!cfg.url||!cfg.anonKey){authMessage('A configuração do Supabase está incompleta.');return}
+ supabaseClient=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const {data:{session},error}=await supabaseClient.auth.getSession();if(error)throw error;
+ if(session)await activateSession(session.user);else authMessage('Entre com sua conta ou crie seu cadastro.');
+ supabaseClient.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){authUser=null;currentProfile=null;cloudReady=false;g('authGate').style.display='grid';g('signedUser').textContent='';document.querySelectorAll('#nav button').forEach(b=>b.style.display='')}});
+}
+const KEY='almoxarifadoFerramentasFinal_v1',g=i=>document.getElementById(i);
+let db=load(),bf='all',D={t:null,m:'out'};
+function load(){return{tools:[],people:[],loans:[],cfg:Object.assign({late:24,theme:'light'},JSON.parse(localStorage.getItem('almox_ui_cfg')||'{}'))}}
+function save(){localStorage.setItem('almox_ui_cfg',JSON.stringify(db.cfg));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const dt=x=>x?new Date(x).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—',tool=i=>db.tools.find(x=>x.id===i),person=i=>db.people.find(x=>x.id===i),open=i=>db.loans.find(l=>l.toolId===i&&!l.back);
+function findTool(v){let q=String(v||'').trim().toLowerCase();return db.tools.find(t=>t.name.toLowerCase()===q||(t.code||'').toLowerCase()===q)}
+function findPerson(v){let q=String(v||'').trim().toLowerCase();return db.people.find(p=>p.name.toLowerCase()===q)}
+const ini=n=>(n||'?').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(),first=n=>(n||'').split(' ')[0],late=l=>!l.back&&(Date.now()-new Date(l.out))/36e5>(db.cfg.late||24);
+function ago(iso){let m=(Date.now()-new Date(iso))/6e4;return m<60?Math.max(0,Math.floor(m))+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'}
+function toast(s,undo){let e=g('toast');e.innerHTML=esc(s)+(undo?'<button onclick="undoDel()">Desfazer</button>':'');e.className='on';clearTimeout(window.tt);window.tt=setTimeout(()=>e.className='',undo?8000:3500)}
+function page(p){if(currentProfile?.role!=='admin'&&['hist','reg','data'].includes(p))p='board';document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
+function handleToolClick(id){const t=tool(id);if(currentProfile?.role!=='admin'&&t?.isLoaned&&!open(id))return toast('Essa ferramenta já está com outro funcionário.');openD(id)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{bf=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));renderBoard()});
+function theme(){db.cfg.theme=db.cfg.theme==='dark'?'light':'dark';document.documentElement.dataset.t=db.cfg.theme;save()}
+/* Gaveta lateral: retirada, devolução e dados da ferramenta */
+function openD(t,m){D={t,m:m||(t&&open(t)?'in':'out')};drawD();g('drawer').classList.add('on');g('scrim').classList.add('on')}
+function closeD(){g('drawer').classList.remove('on');g('scrim').classList.remove('on')}
+function drawD(){let t=D.t&&tool(D.t),l=t&&open(t.id),o=D.m==='out',admin=currentProfile?.role==='admin',h=`<div class="dh"><div><small class="k">${t?esc(t.code||'SEM CÓDIGO'):'REGISTRO'}</small><h3>${t?esc(t.name):'Nova movimentação'}</h3></div><button class="ico" onclick="closeD()">✕</button></div><div class="seg"><button class="${o?'on':''}" onclick="D.m='out';drawD()">↗ Retirada</button><button class="${o?'':'on'}" onclick="D.m='in';drawD()">↙ Devolução</button></div>`;
+if(o){
+ if(t&&(t.isLoaned&&!l)){h+='<p class="warn">Esta ferramenta já está em uso por outro funcionário.</p>';}
+ else if(t&&t.status!=='Disponível'){h+='<p class="warn">Ferramenta em manutenção. Não pode ser retirada.</p>';}
+ else {
+  if(!t)h+='<label>Ferramenta *</label><input id="fT" list="dlT" placeholder="Digite nome ou código">';
+  if(admin)h+='<label>Técnico / responsável *</label><input id="fP" list="dlP" placeholder="Digite ou escolha o nome"><label>OS / local de uso</label><input id="fO" placeholder="Ex.: OS 123 · Linha 2">';
+  else h+=`<p class="info">Retirada registrada em nome de <b>${esc(currentProfile?.full_name||'')}</b>.</p><label>Local de uso (opcional)</label><input id="fO" placeholder="Ex.: Linha 2">`;
+  h+='<label>Observação</label><input id="fN" placeholder="Acessórios, condição…"><button class="btn y full" onclick="doOut()">✓ Confirmar retirada</button>';
+ }
+}else{
+ if(t)h+=l?`<p class="info">${esc(person(l.personId)?.name||'Você')} · retirada em ${dt(l.out)} (${ago(l.out)})</p><label>Observação da devolução</label><input id="fN" placeholder="Condição / acessórios"><button class="btn ok full" onclick="doIn()">✓ Confirmar devolução</button>`:'<p class="warn">Esta ferramenta não possui retirada sua em aberto.</p>';
+ else {let choices=db.loans.filter(x=>!x.back&&(admin||x.personId===authUser.id));h+='<label>Empréstimo em aberto *</label><select id="fL"><option value="">Escolher…</option>'+choices.map(x=>`<option value="${x.id}">${esc(tool(x.toolId)?.name)} — ${esc(person(x.personId)?.name||'Você')}</option>`).join('')+'</select><label>Recebido por</label><input id="fR" placeholder="Quem recebeu"><label>Observação da devolução</label><input id="fN" placeholder="Condição / acessórios"><button class="btn ok full" onclick="doIn()">✓ Confirmar devolução</button>'}
+}
+if(admin&&t){h+=`<div class="sec"><h4>Administração da ferramenta</h4><label>Nome</label><input id="editName" value="${esc(t.name)}"><label>Código</label><input id="editCode" value="${esc(t.code||'')}"><label>Marca / modelo</label><input id="editModel" value="${esc(t.model||'')}"><div class="row"><button class="btn y" onclick="saveTool()">Salvar alterações</button><button class="btn" onclick="toggleM()">${t.status==='Manutenção'?'Liberar ferramenta':'Enviar para manutenção'}</button><button class="btn bad" onclick="delTool()">Excluir</button></div></div>`}
+g('db').innerHTML=h}
+async function doOut(){
+ const admin=currentProfile?.role==='admin',t=D.t?tool(D.t):findTool(g('fT')?.value||''),p=admin?findPerson(g('fP')?.value||''):currentProfile;
+ if(!t||!p)return toast('Selecione uma ferramenta válida.');if(t.isLoaned||open(t.id))return toast('Ferramenta já está em uso.');if(t.status!=='Disponível')return toast('Ferramenta em manutenção.');
+ const {error}=await supabaseClient.from('loans').insert({tool_id:t.id,person_id:p.id,borrower_name:p.full_name||p.name,borrower_team:p.team||null,place:g('fO')?.value.trim()||null,note:g('fN')?.value.trim()||null});
+ if(error)return toast('Não foi possível registrar: '+error.message);await loadCloudData();closeD();render();toast('Retirada registrada: '+t.name);
+}
+async function doIn(){let l=D.t?open(D.t):db.loans.find(x=>x.id===g('fL')?.value);if(!l||l.back)return toast('Selecione uma retirada em aberto.');
+ const {error}=await supabaseClient.from('loans').update({back_at:new Date().toISOString(),receiver:g('fR')?.value.trim()||null,backnote:g('fN')?.value.trim()||null}).eq('id',l.id);
+ if(error)return toast('Não foi possível registrar a devolução: '+error.message);await loadCloudData();closeD();render();toast('Devolução registrada.');
+}
+async function saveTool(){let t=tool(D.t),name=g('editName')?.value.trim(),code=g('editCode')?.value.trim(),model=g('editModel')?.value.trim();if(!name)return toast('Informe o nome da ferramenta.');const {error}=await supabaseClient.from('tools').update({name,code:code||null,model:model||null,updated_at:new Date().toISOString()}).eq('id',t.id);if(error)return toast('Não foi possível salvar: '+error.message);await loadCloudData();drawD();render();toast('Ferramenta atualizada.');}
+async function toggleM(){let t=tool(D.t);if(open(t.id)||t.isLoaned)return toast('Devolva a ferramenta antes.');const status=t.status==='Manutenção'?'Disponível':'Manutenção';const {error}=await supabaseClient.from('tools').update({status,updated_at:new Date().toISOString()}).eq('id',t.id);if(error)return toast(error.message);await loadCloudData();drawD();render();toast('Status atualizado.');}
+async function delTool(){let t=tool(D.t);if(open(t.id)||t.isLoaned)return toast('Ferramenta em uso não pode ser excluída.');if(confirm('Excluir cadastro?')){const {error}=await supabaseClient.from('tools').delete().eq('id',t.id);if(error)return toast(error.message);await loadCloudData();closeD();render();}}
+/* Telas */
+function renderBoard(){let q=g('q').value.toLowerCase(),n=0,a=[...db.tools].sort((x,y)=>x.name.localeCompare(y.name)).map(t=>{let l=open(t.id),st=(l||t.isLoaned)?'loan':t.status==='Manutenção'?'maint':'ok',lt=l&&late(l),pn=l?person(l.personId)?.name:(t.isLoaned?'Em uso':'');
+if(!(bf==='all'||bf===st||(bf==='late'&&lt))||!(t.name+' '+t.code+' '+t.model+' '+pn).toLowerCase().includes(q))return'';n++;
+return`<button class="tile ${st} ${lt?'late':''}" onclick="handleToolClick('${t.id}')"><i class="hole"></i><small>${esc(t.code||'S/ CÓD')}</small><b>${esc(t.name)}</b><span>${st==='ok'?'No quadro':st==='maint'?'Manutenção':(l?esc(first(pn))+' · '+ago(l.out):'Em uso')}</span></button>`}).join('');
+g('peg').innerHTML=a;g('peg').style.display=n?'':'none';g('pegE').textContent=n?'':db.tools.length?'Nenhuma ferramenta com esse filtro.':'Nenhuma ferramenta cadastrada. Use Cadastros ou importe uma lista em Dados.'}
+function renderField(){let ls=db.loans.filter(l=>!l.back),by={};ls.forEach(l=>(by[l.personId]??=[]).push(l));g('nField').textContent=ls.length;
+g('fieldList').innerHTML=Object.keys(by).sort((a,b)=>by[b].length-by[a].length).map(k=>{let p=person(k);return`<div class="pc"><div class="pt"><span class="av">${esc(ini(p?.name))}</span><div><b>${esc(p?.name||'—')}</b><small>${esc(p?.team||'')} · ${by[k].length} ferramenta(s)</small></div></div>`+by[k].sort((a,b)=>new Date(a.out)-new Date(b.out)).map(l=>`<div class="li ${late(l)?'late':''}"><div><b>${esc(tool(l.toolId)?.name||'—')}</b><small>${esc(l.place||'Local não informado')} · ${dt(l.out)}</small></div><em>${ago(l.out)}</em><button class="btn ok sm" onclick="openD('${l.toolId}','in')">Devolver</button></div>`).join('')+'</div>'}).join('')||'<div class="empty">Nenhuma ferramenta em campo. Tudo no quadro ✓</div>'}
+const hay=l=>(tool(l.toolId)?.name+' '+tool(l.toolId)?.code+' '+(person(l.personId)?.name||l.borrowerName||'')+' '+l.place+' '+l.receiver).toLowerCase();
+function renderHist(){let q=g('hs').value.trim().toLowerCase(),f=g('hst').value,from=g('hf').value,to=g('ht').value,all=[...db.loans].sort((x,y)=>new Date(y.out)-new Date(x.out)),m=q?all.filter(l=>hay(l).includes(q)):[],lp=g('lp');
+if(m.length){let x=m[0];lp.style.display='';lp.innerHTML=`<b>Última retirada encontrada: ${esc(tool(x.toolId)?.name||'—')}</b><small>${esc(person(x.personId)?.name||'—')} · ${dt(x.out)} · ${esc(x.place||'Local não informado')} · ${x.back?'devolvida em '+dt(x.back):'ainda está emprestada'}</small>`}else lp.style.display='none';
+let a=all.filter(l=>{let d=(l.out||'').slice(0,10);return(f==='all'||(f==='open'&&!l.back)||(f==='closed'&&l.back))&&(!from||d>=from)&&(!to||d<=to)&&hay(l).includes(q)});
+g('hrows').innerHTML=a.map(l=>`<tr><td>${dt(l.out)}</td><td><b>${esc(tool(l.toolId)?.name||'—')}</b><small>${esc(tool(l.toolId)?.code||'')}</small></td><td>${esc(person(l.personId)?.name||'—')}</td><td>${esc(l.place||'—')}</td><td>${dt(l.back)}</td><td>${esc(l.receiver||'—')}</td><td><span class="bdg ${l.back?'ok':'loan'}">${l.back?'Devolvida':'Em aberto'}</span></td><td></td></tr>`).join('');g('hc').textContent=a.length+' registro(s)';g('hE').style.display=a.length?'none':''}
+function clearH(){g('hs').value=g('hf').value=g('ht').value='';g('hst').value='all';renderHist()}
+function delHist(i){let l=db.loans.find(x=>x.id===i);if(!l)return;if(!confirm(`Excluir este registro?\n\n${tool(l.toolId)?.name||'Ferramenta'}\nResponsável: ${person(l.personId)?.name||'—'}\nRetirada: ${dt(l.out)}`+(l.back?'':'\n\nATENÇÃO: o empréstimo está aberto; a ferramenta voltará a constar como disponível.')+'\n\nÉ possível desfazer logo após.'))return;try{localStorage.setItem(KEY+'_safetyBeforeDelete',JSON.stringify(db))}catch{}db.lastDeleted={loan:l,deletedAt:new Date().toISOString()};db.loans=db.loans.filter(x=>x.id!==i);save();toast('Registro excluído.',true)}
+function undoDel(){let l=db.lastDeleted?.loan;if(!l)return toast('Nada para desfazer.');if(!db.loans.some(x=>x.id===l.id))db.loans.push(l);db.lastDeleted=null;save();toast('Registro restaurado!')}
+function renderReg(){let q=g('ts').value.toLowerCase(),a=db.tools.filter(t=>(t.name+' '+t.code+' '+t.model).toLowerCase().includes(q));g('tc').textContent=a.length+' item(s)';
+g('tl').innerHTML=a.map(t=>{let st=open(t.id)?'loan':t.status==='Manutenção'?'maint':'ok';return`<div class="rw" onclick="handleToolClick('${t.id}')"><div><b>${esc(t.name)}</b><small>${esc(t.code||'Sem código')} ${esc(t.model||'')}</small></div><span class="bdg ${st}">${st==='loan'?'Em campo':st==='maint'?'Manutenção':'No quadro'}</span></div>`}).join('')||'<div class="empty">Nenhuma ferramenta</div>';
+let p=g('ps').value.toLowerCase(),b=db.people.filter(x=>(x.name+' '+x.team).toLowerCase().includes(p));g('pc').textContent=b.length+' técnico(s)';
+g('pl').innerHTML=b.map(x=>`<div class="rw" style="cursor:default"><div><b>${esc(x.name)}</b><small>${esc(x.team||'Setor não informado')}</small></div><span class="bdg ok">Conta cadastrada</span></div>`).join('')||'<div class="empty">Nenhum funcionário cadastrado</div>'}
+async function addTool(){let n=g('tn').value.trim(),c=g('tcd').value.trim();if(!n)return toast('Informe o nome da ferramenta.');const {error}=await supabaseClient.from('tools').insert({name:n,code:c||null,model:g('tm').value.trim()||null,status:'Disponível'});if(error)return toast('Não foi possível cadastrar: '+error.message);g('tn').value=g('tcd').value=g('tm').value='';await loadCloudData();render();toast('Ferramenta cadastrada.');}
+function addPerson(){toast('Funcionários criam a própria conta pela tela inicial.');}
+function delPerson(i){if(db.loans.some(l=>l.personId===i&&!l.back))return toast('Técnico tem empréstimo em aberto.');if(confirm('Excluir técnico? O histórico será preservado.')){db.people=db.people.filter(p=>p.id!==i);save()}}
+async function imp(){let rows=[];g('it').value.split(/\r?\n/).forEach(r=>{let[c,nm,m]=r.split(/[;\t]/).map(s=>s.trim());if(!c)return;if(!nm){nm=c;c=''}rows.push({name:nm,code:c||null,model:m||null,status:'Disponível'})});if(!rows.length)return toast('Nenhuma ferramenta válida encontrada.');const {error}=await supabaseClient.from('tools').insert(rows);if(error)return toast('Falha na importação: '+error.message);g('it').value='';await loadCloudData();render();toast(rows.length+' ferramenta(s) importada(s).');}
+function render(){let T=db.tools.length,lo=db.tools.filter(t=>t.isLoaned).length,mt=db.tools.filter(t=>t.status==='Manutenção'&&!t.isLoaned).length,ok=T-lo-mt,p=n=>T?n/T*100+'%':'0';
+g('nOk').textContent=ok;g('nLoan').textContent=lo;g('nMaint').textContent=mt;g('nLate').textContent=db.loans.filter(late).length;g('bOk').style.width=p(ok);g('bLoan').style.width=p(lo);g('bMaint').style.width=p(mt);
+g('dlT').innerHTML=db.tools.map(t=>`<option value="${esc(t.name)}">${esc(t.code||'')}</option>`).join('');g('dlP').innerHTML=db.people.map(x=>`<option value="${esc(x.name)}">${esc(x.team||'')}</option>`).join('');g('lh').value=db.cfg.late;
+renderBoard();renderField();renderHist();renderReg()}
+async function importLegacyBackup(){
+ if(currentProfile?.role!=='admin')return toast('Somente o administrador pode importar dados.');
+ const file=g('legacyBackupFile')?.files?.[0];if(!file)return toast('Selecione o arquivo JSON do backup antigo.');
+ let raw;try{raw=JSON.parse(await file.text())}catch{return toast('O arquivo não é um JSON válido.');}
+ const old=raw.data||raw;if(!Array.isArray(old.tools)||!Array.isArray(old.people)||!Array.isArray(old.loans))return toast('Backup incompatível. Use o JSON exportado pelo programa antigo.');
+ if(!confirm(`Importar ${old.tools.length} ferramenta(s) e ${old.loans.length} movimentação(ões) do backup antigo? Os dados atuais serão mantidos.`))return;
+ const toolMap=new Map(),personMap=new Map(old.people.map(p=>[p.id,{name:p.name,team:p.team||''}]));let toolsAdded=0,loansAdded=0,loansSkipped=0;
+ try{
+  const {data:existingTools,error:te}=await supabaseClient.from('tools').select('id,name,code');if(te)throw te;
+  for(const t of old.tools){
+   let found=(existingTools||[]).find(x=>(t.code&&x.code&&x.code.toLowerCase()===String(t.code).toLowerCase())||x.name.toLowerCase()===String(t.name||'').toLowerCase());
+   if(found){toolMap.set(t.id,found.id);continue;}
+   const {data,error}=await supabaseClient.from('tools').insert({name:String(t.name||'Ferramenta sem nome'),code:t.code||null,model:t.model||null,status:t.status==='Manutenção'?'Manutenção':'Disponível'}).select('id').single();if(error)throw error;
+   toolMap.set(t.id,data.id);existingTools.push({id:data.id,name:String(t.name||'Ferramenta sem nome'),code:t.code||null});toolsAdded++;
+  }
+  const {data:existingLoans,error:le}=await supabaseClient.from('loans').select('tool_id,out_at,borrower_name,back_at');if(le)throw le;
+  for(const l of old.loans){
+   const tid=toolMap.get(l.toolId);if(!tid){loansSkipped++;continue;}
+   const personData=personMap.get(l.personId)||{name:'Funcionário de registro antigo',team:''};const pname=personData.name;
+   const out=l.out||new Date().toISOString();
+   const duplicate=(existingLoans||[]).some(x=>x.tool_id===tid&&new Date(x.out_at).getTime()===new Date(out).getTime()&&(x.borrower_name||'')===pname);
+   if(duplicate){loansSkipped++;continue;}
+   const {error}=await supabaseClient.from('loans').insert({tool_id:tid,person_id:null,borrower_name:pname,borrower_team:personData.team||null,out_at:out,place:l.place||null,note:l.note||null,back_at:l.back||null,receiver:l.receiver||null,backnote:l.backnote||null});if(error)throw error;
+   loansAdded++;existingLoans.push({tool_id:tid,out_at:out,borrower_name:pname,back_at:l.back||null});
+  }
+  await loadCloudData();render();g('legacyBackupFile').value='';toast(`Importação concluída: ${toolsAdded} ferramenta(s), ${loansAdded} movimentação(ões). ${loansSkipped} ignorada(s) por duplicidade ou vínculo ausente.`);
+ }catch(e){toast('Falha na importação: '+(e.message||e));}
+}
+function backup(){dl(JSON.stringify({created:new Date().toISOString(),data:db},null,2),'backup_almoxarifado_'+new Date().toISOString().slice(0,10)+'.json','application/json');toast('Backup baixado. Guarde em local seguro.')}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let j=JSON.parse(r.result),d=j.data||j;if(!Array.isArray(d.tools)||!Array.isArray(d.people)||!Array.isArray(d.loans))throw 0;if(confirm('Restaurar backup? Os dados atuais serão substituídos.')){d.cfg=Object.assign({late:24,theme:'dark'},d.cfg);db=d;document.documentElement.dataset.t=db.cfg.theme;save();toast('Backup restaurado.')}}catch{alert('Arquivo de backup inválido.')}e.target.value=''};r.readAsText(f)}
+function csv(){let r=[['Retirada','Ferramenta','Código','Técnico','OS/Local','Devolução','Recebido por','Obs retirada','Obs devolução']];db.loans.forEach(l=>r.push([l.out,tool(l.toolId)?.name||'',tool(l.toolId)?.code||'',person(l.personId)?.name||'',l.place,l.back||'',l.receiver,l.note,l.backnote]));dl('\ufeff'+r.map(x=>x.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n'),'historico_ferramentas.csv','text/csv;charset=utf-8')}
+function dl(s,n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.onkeydown=e=>{if(e.key==='Escape')closeD();if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();page('board');g('q').focus()}};
+document.documentElement.dataset.t=db.cfg.theme;render();initAuth();setInterval(async()=>{if(cloudReady){try{await loadCloudData();render()}catch(e){console.error(e)}}},30000);
+</script></body></html>
