@@ -188,9 +188,15 @@ function theme(){db.cfg.theme=db.cfg.theme==='dark'?'light':'dark';document.docu
 /* Gaveta lateral: retirada, devolução e dados da ferramenta */
 function openD(t,m){D={t,m:m||(t&&open(t)?'in':'out')};drawD();g('drawer').classList.add('on');g('scrim').classList.add('on')}
 function onToolSelectChange(value){
- const box=g('newToolBox');
- if(box)box.style.display=value==='__new__'?'':'none';
- if(value==='__new__')setTimeout(()=>g('fT')?.focus(),80);
+ const input=g('fT');
+ if(!input)return;
+ if(value==='__new__'){input.value='';input.focus();return;}
+ const selected=value?tool(value):null;
+ if(selected)input.value=selected.name;
+}
+function onToolTextInput(){
+ const select=g('fTSelect');
+ if(select&&select.value&&select.value!=='__new__')select.value='';
 }
 function closeD(){g('drawer').classList.remove('on');g('scrim').classList.remove('on')}
 function drawD(){let t=D.t&&tool(D.t),l=t&&open(t.id),o=D.m==='out',admin=currentProfile?.role==='admin',h=`<div class="dh"><div><small class="k">${t?'FERRAMENTA SELECIONADA'+(t.code?' · '+esc(t.code):''):'NOVA MOVIMENTAÇÃO'}</small><h3>${t?esc(t.name):'Nova movimentação'}</h3></div><button class="ico" onclick="closeD()">✕</button></div><div class="seg"><button class="${o?'on':''}" onclick="D.m='out';drawD()">↗ Retirada</button><button class="${o?'':'on'}" onclick="D.m='in';drawD()">↙ Devolução</button></div>`;
@@ -205,16 +211,14 @@ if(o){
     return `<option value="${esc(x.id)}" ${disabled}>${esc(x.name)}${x.code?' · '+esc(x.code):''}${unavailable}</option>`;
    }).join('');
    h+=`<div class="tool-select-panel">
-    <label for="fTSelect">Selecionar ferramenta cadastrada</label>
+    <label for="fT">Ferramenta *</label>
+    <input id="fT" type="text" autocomplete="off" autocapitalize="words" oninput="onToolTextInput()" placeholder="Digite o nome ou código da ferramenta">
+    <label for="fTSelect">Ou selecione uma ferramenta cadastrada</label>
     <select id="fTSelect" class="tool-native-select" onchange="onToolSelectChange(this.value)">
      <option value="">Escolha uma ferramenta disponível...</option>${options}
-     <option value="__new__">＋ Cadastrar uma ferramenta que não está na lista</option>
+     <option value="__new__">＋ Cadastrar digitando outro nome</option>
     </select>
-    <div id="newToolBox" class="new-tool-box" style="display:none">
-     <label for="fT">Nome da nova ferramenta *</label>
-     <input id="fT" type="text" autocomplete="off" autocapitalize="words" placeholder="Digite o nome da ferramenta">
-     <small>Ela será cadastrada automaticamente quando confirmar a retirada.</small>
-    </div>
+    <small>Você pode digitar o nome acima ou escolher uma ferramenta na lista. Nomes novos serão cadastrados automaticamente ao confirmar.</small>
    </div>`;
   }
   if(admin)h+='<label>Técnico / responsável *</label><input id="fP" list="dlP" placeholder="Nome do técnico (pode não ter conta)"><label>OS / local de uso</label><input id="fO" placeholder="Ex.: OS 123 · Linha 2">';
